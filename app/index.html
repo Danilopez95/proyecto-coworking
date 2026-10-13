@@ -1,13 +1,29 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>app</title>
-  </head>
-  <body>
-    <div id="app"></div>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeOS</title>
+</head>
+<body>
+
+    <h1>LifeOS - Gestor de tareas</h1>
+
+    <h2>Crear nueva tarea</h2>
+
+    <form id="formularioTarea">
+        <label for="nombreTarea">Nombre de la tarea:</label>
+        <input type="text" id="nombreTarea" required>
+
+        <button type="submit">Añadir tarea</button>
+    </form>
+
+    <h2>Mis tareas</h2>
+
+    <ul id="listaTareas"></ul>
+
     <script type="module" src="/src/main.js"></script>
-  </body>
+
+</body>
 </html>
