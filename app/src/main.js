@@ -4,6 +4,7 @@ import "./style.css";
 const formulario = document.getElementById("formularioTarea");
 const nombreTarea = document.getElementById("nombreTarea");
 const listaTareas = document.getElementById("listaTareas");
+const fechaTarea = document.getElementById("fechaTarea");
 
 // Recuperamos las tareas guardadas o creamos un array vacío
 let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
@@ -21,7 +22,15 @@ function mostrarTareas() {
         checkbox.checked = tarea.completada;
 
         const texto = document.createElement("span");
+        
         texto.textContent = tarea.nombre;
+
+        const fecha = document.createElement("small");
+
+        if (tarea.fecha) {
+            fecha.textContent = "Fecha límite: " + tarea.fecha;
+        }
+
 
         if (tarea.completada) {
             texto.style.textDecoration = "line-through";
@@ -35,9 +44,17 @@ function mostrarTareas() {
             mostrarTareas();
         });
 
+        
+        const informacion = document.createElement("div");
+        informacion.classList.add("informacion-tarea");
+
+        informacion.appendChild(texto);
+        informacion.appendChild(fecha);
+
         li.appendChild(checkbox);
-        li.appendChild(texto);
+        li.appendChild(informacion);
         listaTareas.appendChild(li);
+
     });
 }
 
@@ -47,16 +64,20 @@ function crearTarea(evento) {
     evento.preventDefault();
 
     const nombre = nombreTarea.value.trim();
+    const fecha = fechaTarea.value;
 
     if (nombre === "") {
         return;
     }
 
+    
     const tarea = {
         id: Date.now(),
         nombre: nombre,
+        fecha: fecha,
         completada: false
     };
+
 
     tareas.push(tarea);
 

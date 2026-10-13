@@ -87,3 +87,17 @@ li input[type="checkbox"] {
 li span {
     font-size: 16px;
 }
+
+
+/* Información de las tareas */
+
+.informacion-tarea {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.informacion-tarea small {
+    color: #777;
+    font-size: 13px;
+}
