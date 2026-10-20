@@ -1,51 +1,113 @@
 
-import "./style.css";
-
-const formulario = document.getElementById("formularioTarea");
-const nombreTarea = document.getElementById("nombreTarea");
-const listaTareas = document.getElementById("listaTareas");
-
-// Recuperamos las tareas guardadas o creamos un array vacío
+/* TAREAS GUARDADAS */
 let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
 
-// Mostrar las tareas
-function mostrarTareas() {
-    listaTareas.innerHTML = "";
+function guardarTareas() {
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+}
 
-    tareas.forEach(function(tarea) {
-        const li = document.createElement("li");
-        li.textContent = tarea.nombre;
-        listaTareas.appendChild(li);
+/* FORMULARIO DE NUEVA TAREA */
+const formulario = document.getElementById("formularioTarea");
+const fondo = document.getElementById("fondoFormulario");
+const abrir = document.getElementById("abrirFormulario");
+const cancelar = document.getElementById("cancelarFormulario");
+
+if (formulario && fondo && abrir) {
+    abrir.addEventListener("click", function() {
+        fondo.classList.remove("oculto");
+    });
+
+    cancelar.addEventListener("click", function() {
+        fondo.classList.add("oculto");
+        formulario.reset();
+    });
+
+    formulario.addEventListener("submit", function(evento) {
+        evento.preventDefault();
+        const nombre = document.getElementById("nombreTarea").value.trim();
+        const fecha = document.getElementById("fechaTarea").value;
+        const notas = document.getElementById("notasTarea").value;
+        const prioridad = document.getElementById("prioridadTarea").value;
+
+        if (nombre === "") {
+            alert("Escribe el nombre de la tarea");
+            return;
+        }
+
+        const nuevaTarea = {
+            id: Date.now(), nombre: nombre, fecha: fecha,
+            notas: notas, prioridad: prioridad, completada: false
+        };
+
+        tareas.push(nuevaTarea);
+        guardarTareas();
+        formulario.reset();
+        fondo.classList.add("oculto");
+        mostrarTareas();
     });
 }
 
-// Crear una nueva tarea
-function crearTarea(evento) {
-    evento.preventDefault();
+/* LISTADO, BUSQUEDA Y FILTROS */
+const lista = document.getElementById("listaTareas");
+const buscador = document.getElementById("buscarTareas");
+const filtros = document.querySelectorAll(".filtro");
+let filtroActual = "todas";
 
-    const nombre = nombreTarea.value.trim();
+function mostrarTareas() {
+    if (!lista) return;
+    lista.innerHTML = "";
+    const busqueda = buscador ? buscador.value.toLowerCase() : "";
 
-    if (nombre === "") {
-        return;
-    }
+    tareas.forEach(function(tarea) {
+        if (filtroActual === "pendientes" && tarea.completada) return;
+        if (filtroActual === "completadas" && !tarea.completada) return;
+        if (!tarea.nombre.toLowerCase().includes(busqueda)) return;
 
-    const tarea = {
-        id: Date.now(),
-        nombre: nombre,
-        completada: false
-    };
+        const li = document.createElement("li");
+        li.className = "elemento-tarea";
 
-    tareas.push(tarea);
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = tarea.completada;
+        checkbox.addEventListener("change", function() {
+            tarea.completada = checkbox.checked;
+            guardarTareas();
+            mostrarTareas();
+        });
 
-    localStorage.setItem("tareas", JSON.stringify(tareas));
+        const nombre = document.createElement("span");
+        nombre.className = "nombre-tarea";
+        nombre.textContent = tarea.nombre;
+        if (tarea.completada) nombre.classList.add("completada");
 
-    mostrarTareas();
+        const prioridad = document.createElement("span");
+        prioridad.className = "prioridad " + (tarea.prioridad || "Media").toLowerCase();
+        prioridad.textContent = tarea.prioridad || "Media";
 
-    formulario.reset();
+        const fecha = document.createElement("span");
+        fecha.className = "fecha-tarea";
+        if (tarea.fecha) {
+            const partes = tarea.fecha.split("-");
+            fecha.textContent = partes[2] + "/" + partes[1] + "/" + partes[0];
+        }
+
+        li.appendChild(checkbox);
+        li.appendChild(nombre);
+        li.appendChild(prioridad);
+        li.appendChild(fecha);
+        lista.appendChild(li);
+    });
 }
 
-// Evento del formulario
-formulario.addEventListener("submit", crearTarea);
-
-// Mostrar las tareas al abrir la página
-mostrarTareas();
+if (lista && buscador) {
+    filtros.forEach(function(boton) {
+        boton.addEventListener("click", function() {
+            filtroActual = boton.dataset.filtro;
+            filtros.forEach(function(b) { b.classList.remove("activo"); });
+            boton.classList.add("activo");
+            mostrarTareas();
+        });
+    });
+    buscador.addEventListener("input", mostrarTareas);
+    mostrarTareas();
+}
