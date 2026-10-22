@@ -1,193 +1,304 @@
 
+/* ESTILOS GENERALES */
 
-/* GENERAL */
-
-* {
+body {
     margin: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
-:root {
-    --gap: 20px;
-}
+/* CONTENEDOR PRINCIPAL */
 
 .contenedor {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    background-color: #f3f3f3;
-    color: #333;
+    min-height: 100vh;
 }
 
-/*-----------------------------------  MENU LATERAL -------------------------------------*/
+/* MENU LATERAL */
 
 .menu {
-    width: 100%;
-    max-width: 300px;
-    padding: 40px;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap);
-    background-color: #00B1B4;
-}
-
-/* TITULO LIFEOS */
-
-.menu h1 {
-    color: white;
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 30px;
-}
-
-/* LISTA DEL MENU */
-
-.menu nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-/* SEPARACION ENTRE CAJAS */
-
-.menu nav li {
-    margin-bottom: 10px;
+    width: 320px;
+    background-color: #1AB5B8;
+    padding: 50px;
+    box-sizing: border-box;
 }
 
 /* ENLACES DEL MENU */
 
+.menu h1 {
+    color: white;
+    margin-bottom: 40px;
+}
+
+.menu nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.menu nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* BOTONES DEL MENU LATERAL */
+
 .menu nav a {
     display: block;
-    background-color: #f4f4f4;
-    color: #00B1B4;
-    padding: 15px;
-    border-radius: 7px;
+    background-color: #F5F5F5;
+    color: #287CA0;
+    padding: 12px;
+    border-radius: 6px;
     text-align: center;
-    text-decoration: none;
     font-weight: bold;
+}
+
+.menu nav a:hover {
+    background-color: #DDDDDD;
 }
 
 /* PAGINA SELECCIONADA */
 
-.menu nav a.Usado {
-    background-color: #287da0;
+.menu nav a.seleccionado {
+    background-color: #005A9C;
     color: white;
 }
 
-/* EFECTO AL PASAR EL RATON */
-
-.menu nav a:hover {
-    background-color: #287da0;
-    color: white;
+.menu nav a.seleccionado:hover {
+    background-color: #005A9C;
 }
 
-/* ------------------------------------- MAIN ----------------------------------------- */
+/* CONTENIDO PRINCIPAL */
 
 main {
-    padding: 20px;
-    width: calc(100% - 300px);
-    height: 100vh;
-    overflow: hidden;
-    overflow-y: scroll;
+    flex: 1;
+    padding: 40px;
+    background-color: #F5F7FA;
 }
 
 
-.buscador {
+/* CABECERA DE TAREAS */
+
+.cabecera-tareas {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* BOTON NUEVA TAREA */
+
+#abrirFormulario {
+    background-color: #1AB5B8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#abrirFormulario:hover {
+    background-color: #159A9D;
+}
+
+/* FILTROS DE TAREAS */
+
+.filtros {
+    display: flex;
     align-items: center;
     gap: 15px;
-    margin-bottom: 25px;
+    margin-top: 30px;
 }
 
-.buscador input {
-    width: 200px;
-    padding: 12px;
-    border: 4px solid #e2e2e2;
-    border-radius: 10px;
-}
-
-
-/* PAGINA DE TAREAS */
-.cabecera-tareas {
-    display: flex; justify-content: space-between; align-items: center; margin: 20px 0 45px;
-}
-.cabecera-tareas h2 {
-    color: #287da0;
-}
-.boton-nueva-tarea {
-    background: #287da0; color: white; border: 0; padding: 14px 25px; border-radius: 7px; cursor: pointer; font-weight: bold;
-}
-.filtros {
-    display: flex; align-items: center; gap: 15px; margin-bottom: 25px;
-}
 .filtro {
-    background: transparent; border: 0; padding: 13px 20px; cursor: pointer; font-weight: bold; color: #666;
-}
-.filtro.activo {
-    background: #30d9bf; color: #111; border-radius: 6px;
-}
-#buscarTareas {
-    margin-left: auto; background: #e3e3e3; border: 0; padding: 13px; border-radius: 7px;
-}
-.lista-tareas {
-    list-style: none; padding: 0;
-}
-.elemento-tarea {
-    display: flex; align-items: center; gap: 15px; padding: 20px; border-bottom: 1px solid #ddd; background: white;
-}
-.elemento-tarea input {
-    width: 20px; height: 20px;
-}
-.nombre-tarea {
-    flex: 1; color: #287da0; font-weight: bold;
-}
-.nombre-tarea.completada {
-    text-decoration: line-through; color: #aaa;
-}
-.prioridad { padding: 5px 15px; border-radius: 7px; font-size: 12px;
-}
-.prioridad.alta {
-    background: red; color: white;
-}
-.prioridad.media { background: orange; color: black;
-}
-.prioridad.baja {
-    background: lime; color: black;
-}
-.fecha-tarea { color: #777; font-weight: bold;
+    background-color: white;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    padding: 10px 20px;
+    cursor: pointer;
 }
 
-/* VENTANA EMERGENTE */
-.fondo-formulario {
-    position: fixed; inset: 0; background: #0008; display: flex; align-items: center; justify-content: center;
+.filtro.activo {
+    background-color: #1AB5B8;
+    color: white;
+    border-color: #1AB5B8;
 }
-.fondo-formulario.oculto {
-    display: none;
+
+
+/* BUSCADOR DE TAREAS */
+
+#buscarTareas {
+    margin-left: auto;
+    padding: 10px 15px;
+    width: 250px;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    font-size: 14px;
 }
-.ventana {
-    width: 400px; max-width: 90%; background: white; border-radius: 16px; padding: 30px;
+
+#buscarTareas:focus {
+    outline: 2px solid #1AB5B8;
 }
-.ventana h2 {
-    color: #287da0; border-bottom: 1px solid #287da0; padding-bottom: 12px; margin-bottom: 20px;
-}
-.ventana form {
-    display: flex; flex-direction: column; gap: 10px;
-}
-.ventana label {
-    color: #287da0; font-weight: bold; margin-top: 8px;
-}
-.ventana input, .ventana textarea, .ventana select {
-    background: #e3e3e3; border: 0; border-radius: 7px; padding: 12px;
-}
-.botones-formulario {
-    display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;
-}
-.botones-formulario button {
-    border: 0; background: #287da0; color: white; padding: 12px 20px; border-radius: 7px; cursor: pointer;
-}
-.botones-formulario .cancelar {
-    background: #444;
-}
+
+/* ---------------------------------- FORMULARIO CREAR TAREA ------------------------------------------*/
+
+    /* FONDO DEL FORMULARIO */
+
+    .fondo-formulario {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* VENTANA NUEVA TAREA */
+
+    .ventana {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        width: 400px;
+        max-width: 90%;
+        box-sizing: border-box;
+    }
+
+    .ventana h2 {
+        margin-top: 0;
+        margin-bottom: 25px;
+        color: #1AB5B8;
+    }
+    
+    /* CAMPOS DEL FORMULARIO */
+
+    #formularioTarea {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #formularioTarea label {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    #formularioTarea input,
+    #formularioTarea textarea,
+    #formularioTarea select {
+        padding: 10px;
+        border: 1px solid #DDDDDD;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+    }
+
+    /* BOTONES DEL FORMULARIO */
+
+    .botones-formulario {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .botones-formulario button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    #cancelarFormulario {
+        background-color: #DDDDDD;
+        color: #313131;
+    }
+
+    .botones-formulario button[type="submit"] {
+        background-color: #1AB5B8;
+        color: white;
+    }
+
+    /* OCULTAR FORMULARIO */
+
+    .oculto {
+        display: none;
+    }
+
+    
+    /* NOMBRE DE LA TAREA */
+
+    .nombre-tarea {
+        color: #287CA0;
+        font-weight: bold;
+        flex: 1;
+    }
+
+    /* ETIQUETAS DE PRIORIDAD */
+
+    .prioridad {
+        padding: 6px 15px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .alta {
+        background-color: #F8D7DA;
+        color: #A52A2A;
+    }
+
+    .media {
+        background-color: #FFF3CD;
+        color: #9A6700;
+    }
+
+    .baja {
+        background-color: #D4EDDA;
+        color: #287A3E;
+    }
+
+    /* FECHA DE LA TAREA */
+
+    .fecha-tarea {
+        color: #777777;
+        font-size: 14px;
+    }
+
+  /* LISTA DE TAREAS */
+
+    .lista-tareas {
+        list-style: none;
+        padding: 0;
+        margin-top: 30px;
+    }
+
+    .lista-tareas li {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background-color: white;
+        padding: 15px;
+        border-bottom: 1px solid #DDDDDD;
+    }
+ 
+    /* TAREAS COMPLETADAS */
+
+    .completada {
+        text-decoration: line-through;
+        color: #999999;
+    }
+
+
+
+/* ------------------------------------------------------------------------------------------------------------*/
+
+
+
+

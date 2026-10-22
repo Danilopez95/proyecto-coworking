@@ -1,116 +1,117 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis tareas - LifeOS</title>
     <link rel="stylesheet" href="src/style.css">
+    <script src="src/main.js" defer></script>
+    
 </head>
+
 <body>
 
     <div class="contenedor">
 
-        <!-- MENU LATERAL -->
+        <!--------- MENÚ IZQUIERDA (HEADER) --------->
+
         <header class="menu">
 
             <h1>LifeOS</h1>
-
-            <nav>
+            <nav> 
                 <ul>
                     <li><a href="index.html">Inicio</a></li>
-                    <li><a href="tareas.html" class="Usado">Tareas</a></li>
+                    <li><a href="tareas.html" class="seleccionado">Tareas</a></li>
                     <li><a href="calendario.html">Calendario</a></li>
-                    <li><a href="#">Informacion Personal</a></li>
+                    <li><a href="#">Gastos</a></li>
                     <li><a href="#">Eventos</a></li>
-                    <li><a href="#">Objetivos</a></li>
                 </ul>
             </nav>
 
         </header>
 
-        <!-- CONTENIDO PRINCIPAL -->
+       
+        <!------------------------------------- CONTENIDO PRINCIPAL (MAIN) --------------------------------------------->
         <main>
 
-            <!-- CABECERA DE TAREAS -->
-            <div class="cabecera-tareas">
-                <h2>Mis tareas</h2>
-                <button type="button" id="abrirFormulario" class="boton-nueva-tarea">+ Nueva tarea</button>
-            </div>
+            <section>
 
-            <!-- FILTROS Y BUSCADOR -->
-            <div class="filtros">
+                <!-- CABECERA DE TAREAS -->
+                <div class="cabecera-tareas">
+                    <h2>Mis tareas</h2>
+                    <button type="button" id="abrirFormulario">
+                        + Nueva tarea
+                    </button>
+                </div>
 
-                <button class="filtro activo" data-filtro="todas">
-                    Todas
-                </button>
+                <!-- FILTROS Y BUSCADOR -->
+                <div class="filtros">
+                    <button type="button" class="filtro activo" id="botonTodas">Todas</button>                    
+                    <button type="button" class="filtro" id="botonPendientes">Pendientes</button>                    
+                    <button type="button" class="filtro" id="botonCompletadas">Completadas</button>
+                    <input type="text" id="buscarTareas" placeholder="Buscar tareas...">
+                </div>
 
-                <button class="filtro" data-filtro="pendientes">
-                    Pendientes
-                </button>
-
-                <button class="filtro" data-filtro="completadas">
-                    Completadas
-                </button>
-
-                <input type="text" id="buscarTareas"
-                       placeholder="Buscar tareas...">
-
-            </div>
+            </section>
 
             <!-- LISTADO DE TAREAS -->
             <ul id="listaTareas" class="lista-tareas"></ul>
 
         </main>
 
-    </div>
+        </div>
 
-    <!-- VENTANA PARA CREAR TAREA -->
-    <div id="fondoFormulario" class="fondo-formulario oculto">
+        
+        <!------ FORMULARIO CREAR NUEVA TAREA ------->
 
-        <div class="ventana">
+        <div id="fondoFormulario" class="fondo-formulario oculto">
 
-            <h2>Nueva tarea</h2>
+            <div class="ventana">
 
-            <form id="formularioTarea">
+                <h2>Nueva tarea</h2>
 
-                <!-- NOMBRE -->
-                <label for="nombreTarea">Nombre de la tarea</label>
-                <input type="text" id="nombreTarea" required>
+                <form id="formularioTarea">
 
-                <!-- FECHA -->
-                <label for="fechaTarea">Fecha límite</label>
-                <input type="date" id="fechaTarea" required>
+                    <label for="nombreTarea">Nombre de la tarea</label>
+                    <input type="text" id="nombreTarea" required>
+                    
+                    <!-- FECHA LIMITE -->
+                    <label for="fechaTarea">Fecha límite</label>
+                    <input type="date" id="fechaTarea" required>
+                                        
+                    <!-- NOTAS -- El ROW establece una altura inicial de 3 líneas -->
+                    <label for="notasTarea">Notas (opcional)</label>
+                    <textarea id="notasTarea" rows="3"></textarea>  
+                    
+                    <!-- PRIORIDAD -->
+                  <label for="prioridadTarea">Prioridad</label>
+                    <select id="prioridadTarea">
+                        <option value="Alta">Alta</option>
+                        <option value="Media" selected>Media</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                                        
+                    <!-- BOTONES DEL FORMULARIO -->
+                    <div class="botones-formulario">
 
-                <!-- NOTAS -->
-                <label for="notasTarea">Notas (opcional)</label>
-                <textarea id="notasTarea" rows="3"></textarea>
+                        <button type="button" id="cancelarFormulario">
+                            Cancelar
+                        </button>
 
-                <!-- PRIORIDAD -->
-                <label for="prioridadTarea">Prioridad</label>
-                <select id="prioridadTarea">
-                    <option value="Alta">Alta</option>
-                    <option value="Media" selected>Media</option>
-                    <option value="Baja">Baja</option>
-                </select>
+                        <button type="submit">
+                            Crear
+                        </button>
 
-                <!-- BOTONES -->
-                <div class="botones-formulario">
-                    <button type="button" id="cancelarFormulario"
-                            class="cancelar">
-                        Cancelar
-                    </button>
+                    </div>
 
-                    <button type="submit">Crear</button>
-                </div>
+                </form>
 
-            </form>
+            </div>
 
         </div>
 
-    </div>
-
-    <!-- JAVASCRIPT -->
-    <script src="src/main.js"></script>
-
+    
 </body>
 </html>
