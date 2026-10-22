@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis tareas - LifeOS</title>
+    <link rel="stylesheet" href="src/style.css">
+    <script src="src/main.js" defer></script>
+    
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!--------- MENÚ IZQUIERDA (HEADER) --------->
+
+        <header class="menu">
+
+            <h1>LifeOS</h1>
+            <nav> 
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tareas.html" class="seleccionado">Tareas</a></li>
+                    <li><a href="calendario.html">Calendario</a></li>
+                    <li><a href="#">Gastos</a></li>
+                    <li><a href="#">Eventos</a></li>
+                </ul>
+            </nav>
+
+        </header>
+
+       
+        <!------------------------------------- CONTENIDO PRINCIPAL (MAIN) --------------------------------------------->
+        <main>
+
+            <section>
+
+                <!-- CABECERA DE TAREAS -->
+                <div class="cabecera-tareas">
+                    <h2>Mis tareas</h2>
+                    <button type="button" id="abrirFormulario">
+                        + Nueva tarea
+                    </button>
+                </div>
+
+                <!-- FILTROS Y BUSCADOR -->
+                <div class="filtros">
+                    <button type="button" class="filtro activo" id="botonTodas">Todas</button>                    
+                    <button type="button" class="filtro" id="botonPendientes">Pendientes</button>                    
+                    <button type="button" class="filtro" id="botonCompletadas">Completadas</button>
+                    <input type="text" id="buscarTareas" placeholder="Buscar tareas...">
+                </div>
+
+            </section>
+
+            <!-- LISTADO DE TAREAS -->
+            <ul id="listaTareas" class="lista-tareas"></ul>
+
+        </main>
+
+        </div>
+
+        
+        <!------ FORMULARIO CREAR NUEVA TAREA ------->
+
+        <div id="fondoFormulario" class="fondo-formulario oculto">
+
+            <div class="ventana">
+
+                <h2>Nueva tarea</h2>
+
+                <form id="formularioTarea">
+
+                    <label for="nombreTarea">Nombre de la tarea</label>
+                    <input type="text" id="nombreTarea" required>
+                    
+                    <!-- FECHA LIMITE -->
+                    <label for="fechaTarea">Fecha límite</label>
+                    <input type="date" id="fechaTarea" required>
+                                        
+                    <!-- NOTAS -- El ROW establece una altura inicial de 3 líneas -->
+                    <label for="notasTarea">Notas (opcional)</label>
+                    <textarea id="notasTarea" rows="3"></textarea>  
+                    
+                    <!-- PRIORIDAD -->
+                  <label for="prioridadTarea">Prioridad</label>
+                    <select id="prioridadTarea">
+                        <option value="Alta">Alta</option>
+                        <option value="Media" selected>Media</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                                        
+                    <!-- BOTONES DEL FORMULARIO -->
+                    <div class="botones-formulario">
+
+                        <button type="button" id="cancelarFormulario">
+                            Cancelar
+                        </button>
+
+                        <button type="submit">
+                            Crear
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    
+</body>
+</html>

@@ -5,30 +5,128 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LifeOS</title>
+    <link rel="stylesheet" href="src/style.css">
+
 </head>
 <body>
+    
+    <div class="contenedor">
 
-    <h1>LifeOS - Gestor de tareas</h1>
+        <!-- MENU LATERAL -->
+        
+        <header class="menu">
+            
+            <h1>LifeOS</h1>
 
-    <h2>Crear nueva tarea</h2>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="Usado">Inicio</a></li>
+                    <li><a href="tareas.html">Tareas</a></li>
+                    <li><a href="calendario.html">Calendario</a></li>
+                    <li><a href="#">Informacion Personal</a></li>
+                    <li><a href="#">Eventos</a></li>
+                    <li><a href="#">Objetivos</a></li>
+                </ul>
+            </nav>
 
-      
-    <form id="formularioTarea">
-        <label for="nombreTarea">Nombre de la tarea:</label>
-        <input type="text" id="nombreTarea" required>
+        </header>
 
-        <label for="fechaTarea">Fecha límite:</label>
-        <input type="date" id="fechaTarea" required>
+         <!-- CONTENIDO PRINCIPAL -->
 
-        <button type="submit">Añadir tarea</button>
-    </form>
+        <main>
+            <!-- CABECERA -->
+             
+            <div class="buscador">
+                <input type="text" placeholder="Buscar...">
+                <img src="src/assets/imagen_04.jpg" alt="Tareas" class="perfil">
+            </div>
 
+            <section class="bienvenida">
+                <h2>Hola, Dani</h2>
+                <p>Aquí tienes un resumen de tu día</p>
+            </section>
 
-    <h2>Mis tareas</h2>
+            <!-- TARJETAS RESUMEN -->
+            <section class="resumen">
 
-    <ul id="listaTareas"></ul>
+                <div class="tarjeta">
+                    <div class="tarjeta-arriba">
+                        <h2>5</h2>
+                        <img src="src/assets/imagen_01.png" alt="Tareas" class="icono">
+                    </div>
+                    <h3>Tareas pendientes</h3>
+                </div>
 
-    <script type="module" src="/src/main.js"></script>
+                <div class="tarjeta">
+                    <div class="tarjeta-arriba">
+                        <h2>55€</h2>
+                        <img src="src/assets/imagen_02.png" alt="Gasto" class="icono">
+                    </div>
+                    <h3>Gasto semanal</h3>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="tarjeta-arriba">
+                        <h2>1</h2>
+                        <h3>Realizar sprint</h3>
+                        <img src="src/assets/imagen_03.png" alt="Objetivos" class="icono">
+                    </div>
+                    <h3>Objetivos</h3>
+                </div>
+
+            </section>
+
+            <!-- PARTE INFERIOR -->
+            <section class="paneles">
+
+                <!-- TAREAS -->
+                <div class="panel tareas">
+                    <h2>Tareas de hoy</h2>
+
+                    <div class="fila">
+                        <div class="cuadradito"></div>
+                        <span>Estudiar JavaScript</span>
+                        <span class="fecha">Hoy</span>
+                    </div>
+
+                    <div class="fila">
+                        <div class="cuadradito"></div>
+                        <div class="texto-falso"></div>
+                        <span class="fecha">Hoy</span>
+                    </div>
+
+                    <div class="fila">
+                        <div class="cuadradito"></div>
+                        <div class="texto-falso"></div>
+                        <span class="fecha">Mañana</span>
+                    </div>
+                </div>
+
+                <!-- EVENTOS -->
+                <div class="panel eventos">
+                    <h2>Próximos eventos</h2>
+
+                    <div class="fila">
+                        <span class="hora">10:30h</span>
+                        <span>Clases de Interfaces</span>
+                    </div>
+
+                    <div class="fila">
+                        <div class="hora-falsa"></div>
+                        <div class="texto-falso"></div>
+                    </div>
+
+                    <div class="fila">
+                        <div class="hora-falsa"></div>
+                        <div class="texto-falso"></div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
 
 </body>
 </html>
