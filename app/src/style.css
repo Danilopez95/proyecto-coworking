@@ -295,6 +295,21 @@ main {
         color: #999999;
     }
 
+    /* BOTON EDITAR TAREA */
+
+    .boton-editar {
+        background-color: #395874;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .boton-editar:hover {
+        background-color: #1AB5B8;
+    }
 
 
 /* ------------------------------------------------------------------------------------------------------------*/

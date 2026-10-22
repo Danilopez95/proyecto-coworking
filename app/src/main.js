@@ -1,5 +1,5 @@
 
-//---------------------------------------------- FORMULARIO FLOTANTE ---------------------------------------------//
+ //---------------------------------------------- FORMULARIO FLOTANTE ---------------------------------------------//
 
 // OBTENER ELEMENTOS DEL HTML
 
@@ -19,6 +19,7 @@ const buscarTareas = document.getElementById("buscarTareas");
 
 let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
 let filtroActual = "todas";
+let tareaEditando = null;
 
 
 // BOTON TODAS
@@ -64,6 +65,16 @@ buscarTareas.addEventListener("input", function() {
 
 abrirFormulario.addEventListener("click", function() {
 
+    // Indicar que vamos a crear una tarea nueva
+    tareaEditando = null;
+
+    // Limpiar los campos
+    formularioTarea.reset();
+
+    // Cambiar el texto del botón
+    formularioTarea.querySelector("button[type='submit']").textContent = "Crear";
+
+    // Mostrar el formulario
     fondoFormulario.classList.remove("oculto");
 
 });
@@ -73,13 +84,22 @@ abrirFormulario.addEventListener("click", function() {
 
 cancelarFormulario.addEventListener("click", function() {
 
+    // Cerrar el formulario
     fondoFormulario.classList.add("oculto");
+
+    // Limpiar los campos
     formularioTarea.reset();
+
+    // Cancelar la edición
+    tareaEditando = null;
+
+    // Dejar el botón preparado para crear
+    formularioTarea.querySelector("button[type='submit']").textContent = "Crear";
 
 });
 
 
-// CREAR NUEVA TAREA
+// CREAR O EDITAR TAREA
 
 formularioTarea.addEventListener("submit", function(event) {
 
@@ -98,17 +118,33 @@ formularioTarea.addEventListener("submit", function(event) {
 
     } else {
 
-        // Crear objeto tarea
-        const tarea = {
-            nombre: nombre.trim(),
-            fecha: fecha,
-            notas: notas,
-            prioridad: prioridad,
-            completada: false
-        };
+        // Comprobar si estamos creando o editando una tarea
+        if (tareaEditando === null) {
 
-        // Guardar tarea en el array
-        tareas.push(tarea);
+            // Crear una tarea nueva
+            const tarea = {
+                nombre: nombre.trim(),
+                fecha: fecha,
+                notas: notas,
+                prioridad: prioridad,
+                completada: false
+            };
+
+            // Añadir tarea al array
+            tareas.push(tarea);
+
+        } else {
+
+            // Modificar la tarea existente
+            tareaEditando.nombre = nombre.trim();
+            tareaEditando.fecha = fecha;
+            tareaEditando.notas = notas;
+            tareaEditando.prioridad = prioridad;
+
+            // Terminar la edición
+            tareaEditando = null;
+
+        }
 
         // Guardar tareas en localStorage
         localStorage.setItem("tareas", JSON.stringify(tareas));
@@ -119,6 +155,10 @@ formularioTarea.addEventListener("submit", function(event) {
         // Limpiar y cerrar formulario
         formularioTarea.reset();
         fondoFormulario.classList.add("oculto");
+
+        // Volver a poner el botón en modo creación
+        formularioTarea.querySelector("button[type='submit']").textContent = "Crear";
+
     }
 
 });
@@ -180,6 +220,7 @@ function mostrarTareas() {
             checkbox.checked = tarea.completada;
 
             // COMPLETAR TAREA
+
             checkbox.addEventListener("change", function() {
 
                 // Actualizar el estado de la tarea
@@ -222,11 +263,40 @@ function mostrarTareas() {
             elementoFecha.textContent = tarea.fecha;
             elementoFecha.classList.add("fecha-tarea");
 
+            // CREAR BOTON EDITAR
+
+            const botonEditar = document.createElement("button");
+            botonEditar.textContent = "Editar";
+            botonEditar.classList.add("boton-editar");
+            botonEditar.type = "button";
+
+            // EDITAR TAREA
+
+            botonEditar.addEventListener("click", function() {
+
+                // Guardar la tarea que estamos editando
+                tareaEditando = tarea;
+
+                // Cambiar el texto del botón
+                formularioTarea.querySelector("button[type='submit']").textContent = "Guardar cambios";
+
+                // Abrir el formulario
+                fondoFormulario.classList.remove("oculto");
+
+                // Rellenar los campos con los datos de la tarea
+                document.getElementById("nombreTarea").value = tarea.nombre;
+                document.getElementById("fechaTarea").value = tarea.fecha;
+                document.getElementById("notasTarea").value = tarea.notas || "";
+                document.getElementById("prioridadTarea").value = tarea.prioridad;
+
+            });
+
             // Añadir elementos a la tarea
             elementoTarea.appendChild(checkbox);
             elementoTarea.appendChild(elementoNombre);
             elementoTarea.appendChild(elementoPrioridad);
             elementoTarea.appendChild(elementoFecha);
+            elementoTarea.appendChild(botonEditar);
 
             // Añadir tarea a la lista
             listaTareas.appendChild(elementoTarea);
