@@ -291,12 +291,42 @@ function mostrarTareas() {
 
             });
 
+                        // CREAR BOTON ELIMINAR
+
+            const botonEliminar = document.createElement("button");
+            botonEliminar.textContent = "Eliminar";
+            botonEliminar.classList.add("boton-eliminar");
+            botonEliminar.type = "button";
+
+            
+            // ELIMINAR TAREA
+
+            botonEliminar.addEventListener("click", function() {
+
+                // Preguntar si queremos eliminar la tarea
+                let confirmar = confirm("¿Seguro que quieres eliminar esta tarea?");
+
+                if (confirmar === true) {
+
+                    // Eliminar la tarea del array
+                    tareas.splice(i, 1);
+
+                    // Guardar los cambios
+                    localStorage.setItem("tareas", JSON.stringify(tareas));
+
+                    // Actualizar la lista
+                    mostrarTareas();
+                }
+
+            });
+
             // Añadir elementos a la tarea
             elementoTarea.appendChild(checkbox);
             elementoTarea.appendChild(elementoNombre);
             elementoTarea.appendChild(elementoPrioridad);
             elementoTarea.appendChild(elementoFecha);
             elementoTarea.appendChild(botonEditar);
+            elementoTarea.appendChild(botonEliminar);
 
             // Añadir tarea a la lista
             listaTareas.appendChild(elementoTarea);
