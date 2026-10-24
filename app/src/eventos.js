@@ -133,9 +133,28 @@ function mostrarEventos() {
         informacion.appendChild(nombre);
         informacion.appendChild(descripcion);
 
+        // BOTON ELIMINAR
+        let eliminar = document.createElement("button");
+        eliminar.classList.add("boton-eliminar");
+        eliminar.textContent = "Eliminar";
+
+        eliminar.addEventListener("click", function () {
+
+            if (confirm("¿Quieres eliminar este evento?")) {
+
+                eventos.splice(i, 1);
+
+                localStorage.setItem("eventos", JSON.stringify(eventos));
+
+                mostrarEventos();
+            }
+
+        });
+
         // AÑADIR A LA LISTA
         li.appendChild(informacion);
         li.appendChild(fecha);
+        li.appendChild(eliminar);
 
         listaEventos.appendChild(li);
     }
