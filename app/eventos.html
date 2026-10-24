@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis eventos - LifeOS</title>
+    <link rel="stylesheet" href="src/style.css">
+    <script src="src/eventos.js" defer></script>
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <!-- MENU LATERAL -->
+        <header class="menu">
+            <h1>LifeOS</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tareas.html">Tareas</a></li>
+                    <li><a href="calendario.html">Calendario</a></li>
+                    <li><a href="#">Gastos</a></li>
+                    <li><a href="eventos.html" class="seleccionado">Eventos</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- CONTENIDO -->
+        <main>
+            <section>
+
+                <div class="cabecera-tareas">
+                    <h2>Mis eventos</h2>
+
+                    <button type="button" id="abrirFormulario">
+                        + Nuevo evento
+                    </button>
+                </div>
+
+                <!-- BUSCADOR -->
+                <div class="filtros">
+                    <input
+                        type="text"
+                        id="buscarEventos"
+                        placeholder="Buscar eventos..."
+                    >
+                </div>
+
+            </section>
+
+            <!-- LISTA DE EVENTOS -->
+            <ul id="listaEventos" class="lista-tareas"></ul>
+
+        </main>
+
+    </div>
+
+    <!-- FORMULARIO CREAR EVENTO -->
+    <div id="fondoFormulario" class="fondo-formulario oculto">
+
+        <div class="ventana">
+
+            <h2>Nuevo evento</h2>
+
+            <form id="formularioEvento">
+
+                <!-- NOMBRE -->
+                <label for="nombreEvento">Nombre del evento</label>
+                <input type="text" id="nombreEvento" required>
+
+                <!-- FECHA -->
+                <label for="fechaEvento">Fecha</label>
+                <input type="date" id="fechaEvento" required>
+
+                <!-- HORA -->
+                <label for="horaEvento">Hora</label>
+                <input type="time" id="horaEvento" required>
+
+                <!-- DESCRIPCION -->
+                <label for="descripcionEvento">Descripción (opcional)</label>
+                <textarea id="descripcionEvento" rows="3"></textarea>
+
+                <!-- BOTONES -->
+                <div class="botones-formulario">
+
+                    <button type="button" id="cancelarFormulario">
+                        Cancelar
+                    </button>
+
+                    <button type="submit">
+                        Crear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

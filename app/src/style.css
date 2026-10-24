@@ -327,8 +327,90 @@ main {
         background-color: #922b21;
     }
 
-/* ------------------------------------------------------------------------------------------------------------*/
+/* -----------------------------------------EVENTOS----------------------------------------------------*/
 
+
+/* ---------------- EVENTOS ---------------- */
+
+/* BUSCADOR DE EVENTOS */
+
+#buscarEventos {
+    margin-left: auto;
+    padding: 10px 15px;
+    width: 250px;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#buscarEventos:focus {
+    outline: 2px solid #1AB5B8;
+}
+
+/* FORMULARIO DE EVENTOS */
+
+#formularioEvento {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#formularioEvento label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#formularioEvento input,
+#formularioEvento textarea {
+    padding: 10px;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+/* INFORMACION DEL EVENTO */
+
+.informacion-evento {
+    flex: 1;
+}
+
+/* NOMBRE DEL EVENTO */
+
+.nombre-evento {
+    color: #287CA0;
+    font-weight: bold;
+}
+
+/* DESCRIPCION DEL EVENTO */
+
+.descripcion-evento {
+    margin: 6px 0 0;
+    color: #777777;
+    font-size: 14px;
+}
+
+/* ADAPTACION A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 750px) {
+
+    .contenedor {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+        padding: 20px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .lista-tareas li {
+        flex-wrap: wrap;
+    }
+}
 
 
 
