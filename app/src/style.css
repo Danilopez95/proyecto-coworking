@@ -366,6 +366,7 @@ main {
     border-radius: 6px;
     font-size: 14px;
     font-family: Arial, sans-serif;
+    
 }
 
 /* INFORMACION DEL EVENTO */
@@ -373,6 +374,7 @@ main {
 .informacion-evento {
     flex: 1;
     min-width: 0;
+    
 }
 
 .nombre-evento {
@@ -394,6 +396,7 @@ main {
     color: #777777;
     font-size: 14px;
     white-space: nowrap;
+    
 }
 
 /* BOTON EDITAR */
@@ -428,19 +431,106 @@ main {
     background-color: #922b21;
 }
 
-/* ADAPTACION A MOVILES */
 
-@media (max-width: 750px) {
+/* -----------------------------------------GASTOS----------------------------------------------------*/
 
-    #listaEventos li {
-        flex-wrap: wrap;
-    }
 
-    #buscarEventos {
-        width: 100%;
-    }
+/* RESUMEN DE GASTOS */
 
-    #listaEventos .fecha-tarea {
-        white-space: normal;
-    }
+.resumen-gastos {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+    margin-bottom: 25px;
+    border-left: 5px solid #19b5b9;
 }
+
+.resumen-gastos h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #313131;
+}
+
+.resumen-gastos p {
+    margin: 10px 0 0 0;
+    font-size: 28px;
+    font-weight: bold;
+    color: #005A9C;
+}
+
+/* LISTA DE GASTOS */
+
+#listaGastos {
+    list-style: none;
+    padding: 0;
+}
+
+/* TARJETAS */
+
+#listaGastos .tarjeta-gasto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+/* INFORMACION */
+
+.informacion-gasto {
+    min-width: 0;
+}
+
+.informacion-gasto h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #313131;
+    overflow-wrap: anywhere;
+}
+
+.informacion-gasto p {
+    margin: 0;
+    font-size: 14px;
+    color: #777;
+}
+
+/* CANTIDAD */
+
+.cantidad-gasto {
+    color: #005A9C;
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* FORMULARIO DE GASTOS */
+
+#formularioGasto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formularioGasto label {
+    font-weight: bold;
+    color: #313131;
+}
+
+#formularioGasto input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#formularioGasto input:focus {
+    outline: none;
+    border-color: #19b5b9;
+}
+
