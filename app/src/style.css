@@ -329,25 +329,24 @@ main {
 
 /* -----------------------------------------EVENTOS----------------------------------------------------*/
 
-
-/* ---------------- EVENTOS ---------------- */
-
-/* BUSCADOR DE EVENTOS */
+/* BUSCADOR */
 
 #buscarEventos {
     margin-left: auto;
     padding: 10px 15px;
     width: 250px;
+    max-width: 100%;
     border: 1px solid #DDDDDD;
     border-radius: 6px;
     font-size: 14px;
+    font-family: Arial, sans-serif;
 }
 
 #buscarEventos:focus {
     outline: 2px solid #1AB5B8;
 }
 
-/* FORMULARIO DE EVENTOS */
+/* FORMULARIO */
 
 #formularioEvento {
     display: flex;
@@ -356,8 +355,8 @@ main {
 }
 
 #formularioEvento label {
-    font-weight: bold;
     font-size: 14px;
+    font-weight: bold;
 }
 
 #formularioEvento input,
@@ -373,44 +372,75 @@ main {
 
 .informacion-evento {
     flex: 1;
+    min-width: 0;
 }
-
-/* NOMBRE DEL EVENTO */
 
 .nombre-evento {
     color: #287CA0;
+    font-size: 15px;
     font-weight: bold;
 }
-
-/* DESCRIPCION DEL EVENTO */
 
 .descripcion-evento {
     margin: 6px 0 0;
     color: #777777;
     font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
-/* ADAPTACION A PANTALLAS PEQUEÑAS */
+/* FECHA Y HORA */
+
+#listaEventos .fecha-tarea {
+    color: #777777;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* BOTON EDITAR */
+
+#listaEventos .boton-editar {
+    background-color: #005A9C;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#listaEventos .boton-editar:hover {
+    background-color: #1AB5B8;
+}
+
+/* BOTON ELIMINAR */
+
+#listaEventos .boton-eliminar {
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#listaEventos .boton-eliminar:hover {
+    background-color: #922b21;
+}
+
+/* ADAPTACION A MOVILES */
 
 @media (max-width: 750px) {
 
-    .contenedor {
-        flex-direction: column;
-    }
-
-    .menu {
-        width: 100%;
-        padding: 20px;
-    }
-
-    main {
-        padding: 20px;
-    }
-
-    .lista-tareas li {
+    #listaEventos li {
         flex-wrap: wrap;
     }
+
+    #buscarEventos {
+        width: 100%;
+    }
+
+    #listaEventos .fecha-tarea {
+        white-space: normal;
+    }
 }
-
-
-
