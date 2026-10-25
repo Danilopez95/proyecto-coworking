@@ -4,20 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifeOS</title>
+    <title>Inicio - LifeOS</title>
     <link rel="stylesheet" href="src/style.css">
-
+    <script src="src/index.js" defer></script>
 </head>
 <body>
-    
+
     <div class="contenedor">
 
         <!-- MENU LATERAL -->
-        
         <header class="menu">
-
             <h1>LifeOS</h1>
-            <nav> 
+
+            <nav>
                 <ul>
                     <li><a href="index.html" class="seleccionado">Inicio</a></li>
                     <li><a href="tareas.html">Tareas</a></li>
@@ -26,98 +25,74 @@
                     <li><a href="eventos.html">Eventos</a></li>
                 </ul>
             </nav>
-
         </header>
 
-         <!-- CONTENIDO PRINCIPAL -->
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="inicio">
 
-        <main>
-            <!-- CABECERA -->
-             
-            <div class="buscador">
-                <input type="text" placeholder="Buscar...">
-                <img src="src/assets/imagen_04.jpg" alt="Tareas" class="perfil">
-            </div>
-
-            <section class="bienvenida">
-                <h2>Hola, Dani</h2>
-                <p>Aquí tienes un resumen de tu día</p>
+            <section class="cabecera-inicio">
+                <h2>Mi resumen</h2>
+                <p>Consulta toda tu actividad de LifeOS.</p>
             </section>
 
             <!-- TARJETAS RESUMEN -->
-            <section class="resumen">
+            <section class="tarjetas-resumen">
 
-                <div class="tarjeta">
-                    <div class="tarjeta-arriba">
-                        <h2>5</h2>
-                        <img src="src/assets/imagen_01.png" alt="Tareas" class="icono">
-                    </div>
+                <div class="tarjeta-resumen">
                     <h3>Tareas pendientes</h3>
+                    <p id="tareasPendientes">0</p>
                 </div>
 
-                <div class="tarjeta">
-                    <div class="tarjeta-arriba">
-                        <h2>55€</h2>
-                        <img src="src/assets/imagen_02.png" alt="Gasto" class="icono">
-                    </div>
-                    <h3>Gasto semanal</h3>
+                <div class="tarjeta-resumen">
+                    <h3>Tareas completadas</h3>
+                    <p id="tareasCompletadas">0</p>
                 </div>
 
-                <div class="tarjeta">
-                    <div class="tarjeta-arriba">
-                        <h2>1</h2>
-                        <h3>Realizar sprint</h3>
-                        <img src="src/assets/imagen_03.png" alt="Objetivos" class="icono">
-                    </div>
-                    <h3>Objetivos</h3>
+                <div class="tarjeta-resumen">
+                    <h3>Próximos eventos</h3>
+                    <p id="proximosEventos">0</p>
+                </div>
+
+                <div class="tarjeta-resumen">
+                    <h3>Gastos totales</h3>
+                    <p id="gastosTotales">0,00 €</p>
                 </div>
 
             </section>
 
-            <!-- PARTE INFERIOR -->
-            <section class="paneles">
+            <!-- PROGRESO DE TAREAS -->
+            <section class="seccion-progreso">
 
-                <!-- TAREAS -->
-                <div class="panel tareas">
-                    <h2>Tareas de hoy</h2>
-
-                    <div class="fila">
-                        <div class="cuadradito"></div>
-                        <span>Estudiar JavaScript</span>
-                        <span class="fecha">Hoy</span>
-                    </div>
-
-                    <div class="fila">
-                        <div class="cuadradito"></div>
-                        <div class="texto-falso"></div>
-                        <span class="fecha">Hoy</span>
-                    </div>
-
-                    <div class="fila">
-                        <div class="cuadradito"></div>
-                        <div class="texto-falso"></div>
-                        <span class="fecha">Mañana</span>
-                    </div>
+                <div class="cabecera-progreso">
+                    <h3>Progreso de tareas</h3>
+                    <span id="porcentajeProgreso">0%</span>
                 </div>
 
-                <!-- EVENTOS -->
-                <div class="panel eventos">
-                    <h2>Próximos eventos</h2>
+                <div class="barra-progreso">
+                    <div id="progresoTareas" class="progreso-tareas"></div>
+                </div>
 
-                    <div class="fila">
-                        <span class="hora">10:30h</span>
-                        <span>Clases de Interfaces</span>
+                <p id="textoProgreso">0 de 0 tareas completadas</p>
+
+            </section>
+
+            <!-- PROXIMAS ACTIVIDADES -->
+            <section class="seccion-actividades">
+
+                <h3>Próximas actividades</h3>
+
+                <div class="columnas-actividades">
+
+                    <div class="bloque-actividades">
+                        <h4>Próximas tareas</h4>
+                        <ul id="listaProximasTareas"></ul>
                     </div>
 
-                    <div class="fila">
-                        <div class="hora-falsa"></div>
-                        <div class="texto-falso"></div>
+                    <div class="bloque-actividades">
+                        <h4>Próximos eventos</h4>
+                        <ul id="listaProximosEventos"></ul>
                     </div>
 
-                    <div class="fila">
-                        <div class="hora-falsa"></div>
-                        <div class="texto-falso"></div>
-                    </div>
                 </div>
 
             </section>
