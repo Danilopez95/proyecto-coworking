@@ -534,3 +534,19 @@ main {
     border-color: #19b5b9;
 }
 
+/* ALINEAR LOS GASTOS */
+
+#listaGastos .tarjeta-gasto {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+#listaGastos .informacion-gasto {
+    margin-right: auto;
+}
+
+#listaGastos .cantidad-gasto {
+    margin-right: 15px;
+}

@@ -137,6 +137,17 @@ function mostrarGastos() {
 
         li.appendChild(botonEditar);
 
+        // BOTON ELIMINAR
+        const botonEliminar = document.createElement("button");
+        botonEliminar.textContent = "Eliminar";
+        botonEliminar.classList.add("boton-eliminar");
+
+        botonEliminar.addEventListener("click", function() {
+            eliminarGasto(gasto.id);
+        });
+
+        li.appendChild(botonEliminar);
+
         lista.appendChild(li);
 
         total += Number(gasto.cantidad);
@@ -163,6 +174,23 @@ function mostrarGastos() {
             document.getElementById("fechaGasto").value = gasto.fecha;
 
             fondoFormulario.classList.remove("oculto");
+        }
+    }
+
+    // ELIMINAR GASTO
+    function eliminarGasto(id) {
+
+        const confirmar = confirm("¿Seguro que quieres eliminar este gasto?");
+
+        if (confirmar) {
+
+            gestorGastos.gastos = gestorGastos.gastos.filter(function(gasto) {
+                return gasto.id !== id;
+            });
+
+            gestorGastos.guardarGastos();
+
+            mostrarGastos();
         }
     }
 
