@@ -24,13 +24,18 @@ class GestorGastos {
 }
 
 const gestorGastos = new GestorGastos();
+let idGastoEditar = null;
 
 const formularioGasto = document.getElementById("formularioGasto");
 const fondoFormulario = document.getElementById("fondoFormulario");
 
 // ABRIR FORMULARIO
 document.getElementById("abrirFormulario").addEventListener("click", function() {
+    document.getElementById("tituloFormulario").textContent = "Nuevo gasto";
+    document.getElementById("guardarGasto").textContent = "Crear";
+    idGastoEditar = null;
     fondoFormulario.classList.remove("oculto");
+    
 });
 
 // CERRAR FORMULARIO
@@ -39,7 +44,7 @@ document.getElementById("cancelarFormulario").addEventListener("click", function
     formularioGasto.reset();
 });
 
-// REGISTRAR GASTO
+// CREAR O EDITAR GASTO
 formularioGasto.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
@@ -53,19 +58,39 @@ formularioGasto.addEventListener("submit", function(evento) {
         return;
     }
 
-    const nuevoGasto = new Gasto(
-        Date.now(),
-        nombre,
-        cantidad,
-        fecha
-    );
+    if (idGastoEditar === null) {
 
-    gestorGastos.agregarGasto(nuevoGasto);
+        // CREAR GASTO
+        const nuevoGasto = new Gasto(
+            Date.now(),
+            nombre,
+            cantidad,
+            fecha
+        );
+
+        gestorGastos.agregarGasto(nuevoGasto);
+
+    } else {
+
+        // EDITAR GASTO
+        const gasto = gestorGastos.gastos.find(function(g) {
+            return g.id === idGastoEditar;
+        });
+
+        if (gasto) {
+            gasto.nombre = nombre;
+            gasto.cantidad = cantidad;
+            gasto.fecha = fecha;
+
+            gestorGastos.guardarGastos();
+        }
+    }
 
     mostrarGastos();
 
     formularioGasto.reset();
     fondoFormulario.classList.add("oculto");
+    idGastoEditar = null;
 });
 
 // MOSTRAR GASTOS
@@ -101,13 +126,45 @@ function mostrarGastos() {
         li.appendChild(informacion);
         li.appendChild(cantidad);
 
+        // BOTON EDITAR
+        const botonEditar = document.createElement("button");
+        botonEditar.textContent = "Editar";
+        botonEditar.classList.add("boton-editar");
+
+        botonEditar.addEventListener("click", function() {
+            editarGasto(gasto.id);
+        });
+
+        li.appendChild(botonEditar);
+
         lista.appendChild(li);
 
         total += Number(gasto.cantidad);
     });
 
     totalGastos.textContent = total.toFixed(2);
+    
 }
+
+    function editarGasto(id) {
+
+        const gasto = gestorGastos.gastos.find(function(g) {
+            return g.id === id;
+        });
+
+        if (gasto) {
+            idGastoEditar = id;
+
+            document.getElementById("tituloFormulario").textContent = "Editar gasto";
+            document.getElementById("guardarGasto").textContent = "Guardar cambios";
+
+            document.getElementById("nombreGasto").value = gasto.nombre;
+            document.getElementById("cantidadGasto").value = gasto.cantidad;
+            document.getElementById("fechaGasto").value = gasto.fecha;
+
+            fondoFormulario.classList.remove("oculto");
+        }
+    }
 
 // MOSTRAR GASTOS AL CARGAR
 mostrarGastos();
