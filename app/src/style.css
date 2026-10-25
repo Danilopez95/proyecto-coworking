@@ -700,3 +700,153 @@ main {
 .evento-calendario {
     background-color: #19b5b9;
 }
+/* -----------------------------------------INDEX----------------------------------------------------*/
+
+/* CABECERA */
+
+.inicio .cabecera-inicio {
+    margin-bottom: 30px;
+}
+
+.inicio .cabecera-inicio h2 {
+    margin-bottom: 8px;
+}
+
+.inicio .cabecera-inicio p {
+    color: #777;
+}
+
+/* TARJETAS DE RESUMEN */
+
+.tarjetas-resumen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.tarjeta-resumen {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta-resumen h3 {
+    font-size: 15px;
+    font-weight: normal;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.tarjeta-resumen p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #005A9C;
+    margin: 0;
+}
+
+/* PROGRESO DE TAREAS */
+
+.seccion-progreso {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.cabecera-progreso {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.cabecera-progreso h3 {
+    color: #313131;
+}
+
+.cabecera-progreso span {
+    font-size: 22px;
+    font-weight: bold;
+    color: #19b5b9;
+}
+
+.barra-progreso {
+    width: 100%;
+    height: 16px;
+    background-color: #e5e5e5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progreso-tareas {
+    width: 0;
+    height: 100%;
+    background-color: #19b5b9;
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+.seccion-progreso p {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #777;
+}
+
+/* PROXIMAS ACTIVIDADES */
+
+.seccion-actividades {
+    margin-bottom: 30px;
+}
+
+.seccion-actividades h3 {
+    margin-bottom: 20px;
+}
+
+.columnas-actividades {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.bloque-actividades {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.bloque-actividades h4 {
+    color: #005A9C;
+    margin-bottom: 20px;
+}
+
+.bloque-actividades ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bloque-actividades li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.bloque-actividades li:last-child {
+    border-bottom: none;
+}
+
+.bloque-actividades li span {
+    overflow-wrap: anywhere;
+}
+
+.bloque-actividades li small {
+    color: #777;
+    white-space: nowrap;
+}
+
+
