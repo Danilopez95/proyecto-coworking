@@ -41,11 +41,8 @@
 
                 <!-- BUSCADOR -->
                 <div class="filtros">
-                    <input
-                        type="text"
-                        id="buscarEventos"
-                        placeholder="Buscar eventos..."
-                    >
+                    <input type="text" id="buscarEventos"
+                           placeholder="Buscar eventos...">
                 </div>
 
             </section>
@@ -57,12 +54,12 @@
 
     </div>
 
-    <!-- FORMULARIO CREAR EVENTO -->
+    <!-- FORMULARIO -->
     <div id="fondoFormulario" class="fondo-formulario oculto">
 
         <div class="ventana">
 
-            <h2>Nuevo evento</h2>
+            <h2 id="tituloFormulario">Nuevo evento</h2>
 
             <form id="formularioEvento">
 
@@ -79,7 +76,9 @@
                 <input type="time" id="horaEvento" required>
 
                 <!-- DESCRIPCION -->
-                <label for="descripcionEvento">Descripción (opcional)</label>
+                <label for="descripcionEvento">
+                    Descripción (opcional)
+                </label>
                 <textarea id="descripcionEvento" rows="3"></textarea>
 
                 <!-- BOTONES -->
@@ -89,7 +88,7 @@
                         Cancelar
                     </button>
 
-                    <button type="submit">
+                    <button type="submit" id="guardarEvento">
                         Crear
                     </button>
 

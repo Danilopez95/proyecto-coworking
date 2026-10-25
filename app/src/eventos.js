@@ -6,12 +6,18 @@ const cancelarFormulario = document.getElementById("cancelarFormulario");
 const formularioEvento = document.getElementById("formularioEvento");
 const listaEventos = document.getElementById("listaEventos");
 const buscarEventos = document.getElementById("buscarEventos");
+const guardarEvento = document.getElementById("guardarEvento");
+const tituloFormulario = document.getElementById("tituloFormulario");
 
 // EVENTOS GUARDADOS
 let eventos = JSON.parse(localStorage.getItem("eventos")) || [];
 
+// EVENTO QUE ESTAMOS EDITANDO
+let eventoEditando = null;
+
 // FECHA ACTUAL
 function fechaHoy() {
+
     let hoy = new Date();
 
     let anio = hoy.getFullYear();
@@ -21,10 +27,15 @@ function fechaHoy() {
     return anio + "-" + mes + "-" + dia;
 }
 
-// ABRIR FORMULARIO
+// ABRIR FORMULARIO PARA CREAR
 abrirFormulario.addEventListener("click", function () {
 
+    eventoEditando = null;
+
     formularioEvento.reset();
+
+    guardarEvento.textContent = "Crear";
+    tituloFormulario.textContent = "Nuevo evento";
 
     document.getElementById("fechaEvento").min = fechaHoy();
 
@@ -34,12 +45,17 @@ abrirFormulario.addEventListener("click", function () {
 // CANCELAR FORMULARIO
 cancelarFormulario.addEventListener("click", function () {
 
-    fondoFormulario.classList.add("oculto");
+    eventoEditando = null;
+
     formularioEvento.reset();
 
+    guardarEvento.textContent = "Crear";
+    tituloFormulario.textContent = "Nuevo evento";
+
+    fondoFormulario.classList.add("oculto");
 });
 
-// CREAR EVENTO
+// CREAR O EDITAR EVENTO
 formularioEvento.addEventListener("submit", function (e) {
 
     e.preventDefault();
@@ -56,32 +72,47 @@ formularioEvento.addEventListener("submit", function (e) {
         return;
     }
 
-    // VALIDAR FECHA
-    if (fecha < fechaHoy()) {
+    // VALIDAR FECHA AL CREAR
+    if (eventoEditando === null && fecha < fechaHoy()) {
         alert("La fecha no puede ser anterior a hoy");
         return;
     }
 
-    // CREAR OBJETO
-    let evento = {
-        nombre: nombre,
-        fecha: fecha,
-        hora: hora,
-        descripcion: descripcion
-    };
+    if (eventoEditando === null) {
 
-    // GUARDAR EVENTO
-    eventos.push(evento);
+        // CREAR EVENTO
+        let evento = {
+            nombre: nombre,
+            fecha: fecha,
+            hora: hora,
+            descripcion: descripcion
+        };
 
+        eventos.push(evento);
+
+    } else {
+
+        // EDITAR EVENTO
+        eventoEditando.nombre = nombre;
+        eventoEditando.fecha = fecha;
+        eventoEditando.hora = hora;
+        eventoEditando.descripcion = descripcion;
+
+        eventoEditando = null;
+    }
+
+    // GUARDAR EN LOCALSTORAGE
     localStorage.setItem("eventos", JSON.stringify(eventos));
 
     // ACTUALIZAR LISTA
     mostrarEventos();
 
-    // CERRAR FORMULARIO
+    // LIMPIAR Y CERRAR
     formularioEvento.reset();
-    fondoFormulario.classList.add("oculto");
+    guardarEvento.textContent = "Crear";
+    tituloFormulario.textContent = "Nuevo evento";
 
+    fondoFormulario.classList.add("oculto");
 });
 
 // BUSCAR EVENTOS
@@ -104,12 +135,12 @@ function mostrarEventos() {
 
         let evento = eventos[i];
 
-        // FILTRAR POR NOMBRE
+        // BUSCAR POR NOMBRE
         if (!evento.nombre.toLowerCase().includes(buscarEventos.value.toLowerCase().trim())) {
             continue;
         }
 
-        // CREAR ELEMENTO
+        // CREAR ELEMENTOS
         let li = document.createElement("li");
 
         let informacion = document.createElement("div");
@@ -133,6 +164,31 @@ function mostrarEventos() {
         informacion.appendChild(nombre);
         informacion.appendChild(descripcion);
 
+        // BOTON EDITAR
+        let editar = document.createElement("button");
+        editar.classList.add("boton-editar");
+        editar.textContent = "Editar";
+
+        editar.addEventListener("click", function () {
+
+            eventoEditando = evento;
+
+            // RELLENAR FORMULARIO
+            document.getElementById("nombreEvento").value = evento.nombre;
+            document.getElementById("fechaEvento").value = evento.fecha;
+            document.getElementById("horaEvento").value = evento.hora;
+            document.getElementById("descripcionEvento").value = evento.descripcion;
+
+            // CAMBIAR FORMULARIO
+            guardarEvento.textContent = "Guardar cambios";
+            tituloFormulario.textContent = "Editar evento";
+
+            // PERMITIR EDITAR EVENTOS ANTIGUOS
+            document.getElementById("fechaEvento").min = "";
+
+            fondoFormulario.classList.remove("oculto");
+        });
+
         // BOTON ELIMINAR
         let eliminar = document.createElement("button");
         eliminar.classList.add("boton-eliminar");
@@ -151,9 +207,10 @@ function mostrarEventos() {
 
         });
 
-        // AÑADIR A LA LISTA
+        // AÑADIR ELEMENTOS
         li.appendChild(informacion);
         li.appendChild(fecha);
+        li.appendChild(editar);
         li.appendChild(eliminar);
 
         listaEventos.appendChild(li);
