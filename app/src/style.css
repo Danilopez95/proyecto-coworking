@@ -17,9 +17,14 @@ body {
 
 .menu {
     width: 320px;
+    min-height: 100vh;
     background-color: #1AB5B8;
     padding: 50px;
     box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    position: relative;
 }
 
 /* ENLACES DEL MENU */
@@ -700,6 +705,7 @@ main {
 .evento-calendario {
     background-color: #19b5b9;
 }
+
 /* -----------------------------------------INDEX----------------------------------------------------*/
 
 /* CABECERA */
@@ -849,4 +855,50 @@ main {
     white-space: nowrap;
 }
 
+/* ICONOS DE LAS TARJETAS DEL RESUMEN */
 
+.tarjeta-resumen {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.tarjeta-resumen img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain; /*Hace que la imagen se ajuste sin deformarse */
+    flex-shrink: 0;
+}
+
+.tarjeta-resumen h3 {
+    margin: 0 0 10px 0;
+}
+
+.tarjeta-resumen p {
+    margin: 0;
+}
+
+/* ICONO DE USUARIO */
+
+.usuario-menu {
+    margin-top: 100px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 30px;
+
+    background-color: white;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.usuario-menu img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
