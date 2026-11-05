@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario - LifeOS</title>
+    <link rel="stylesheet" href="src/style.css">
+    <script src="src/calendario.js" defer></script>
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <!-- MENU LATERAL -->
+        <header class="menu">
+            <h1>LifeOS</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tareas.html">Tareas</a></li>
+                    <li><a href="calendario.html" class="seleccionado">Calendario</a></li>
+                    <li><a href="gastos.html">Gastos</a></li>
+                    <li><a href="eventos.html">Eventos</a></li>
+                </ul>
+                <div class="usuario-menu">
+                    <img src="./src/assets/imagen_05.png" alt="Usuario">
+                </div>
+            </nav>
+        </header>
+
+        <!-- CONTENIDO -->
+        <main>
+
+            <section class="cabecera-calendario">
+
+                <h2>Mi calendario</h2>
+
+                <div class="navegacion-calendario">
+                    <button type="button" id="mesAnterior">‹</button>
+                    <h3 id="mesActual"></h3>
+                    <button type="button" id="mesSiguiente">›</button>
+                </div>
+
+            </section>
+
+            <!-- LEYENDA -->
+            <div class="leyenda-calendario">
+                <span><i class="color-tarea"></i> Tareas</span>
+                <span><i class="color-evento"></i> Eventos</span>
+            </div>
+
+            <!-- CALENDARIO -->
+            <section class="calendario">
+
+                <div class="dias-semana">
+                    <span>Lun</span>
+                    <span>Mar</span>
+                    <span>Mié</span>
+                    <span>Jue</span>
+                    <span>Vie</span>
+                    <span>Sáb</span>
+                    <span>Dom</span>
+                </div>
+
+                <div id="diasCalendario" class="dias-calendario"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

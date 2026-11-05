@@ -1,113 +1,339 @@
 
-/* TAREAS GUARDADAS */
+// OBTENER ELEMENTOS DEL HTML
+
+const abrirFormulario = document.getElementById("abrirFormulario");
+const fondoFormulario = document.getElementById("fondoFormulario");
+const cancelarFormulario = document.getElementById("cancelarFormulario");
+const formularioTarea = document.getElementById("formularioTarea");
+const listaTareas = document.getElementById("listaTareas");
+
+const botonTodas = document.getElementById("botonTodas");
+const botonPendientes = document.getElementById("botonPendientes");
+const botonCompletadas = document.getElementById("botonCompletadas");
+const buscarTareas = document.getElementById("buscarTareas");
+
+
+// ARRAY DE TAREAS
+
 let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+let filtroActual = "todas";
+let tareaEditando = null;
 
-function guardarTareas() {
-    localStorage.setItem("tareas", JSON.stringify(tareas));
-}
 
-/* FORMULARIO DE NUEVA TAREA */
-const formulario = document.getElementById("formularioTarea");
-const fondo = document.getElementById("fondoFormulario");
-const abrir = document.getElementById("abrirFormulario");
-const cancelar = document.getElementById("cancelarFormulario");
+// BOTON TODAS
 
-if (formulario && fondo && abrir) {
-    abrir.addEventListener("click", function() {
-        fondo.classList.remove("oculto");
-    });
+botonTodas.addEventListener("click", function () {
 
-    cancelar.addEventListener("click", function() {
-        fondo.classList.add("oculto");
-        formulario.reset();
-    });
+    filtroActual = "todas";
+    mostrarTareas();
 
-    formulario.addEventListener("submit", function(evento) {
-        evento.preventDefault();
-        const nombre = document.getElementById("nombreTarea").value.trim();
-        const fecha = document.getElementById("fechaTarea").value;
-        const notas = document.getElementById("notasTarea").value;
-        const prioridad = document.getElementById("prioridadTarea").value;
+});
 
-        if (nombre === "") {
-            alert("Escribe el nombre de la tarea");
-            return;
+
+// BOTON PENDIENTES
+
+botonPendientes.addEventListener("click", function () {
+
+    filtroActual = "pendientes";
+    mostrarTareas();
+
+});
+
+
+// BOTON COMPLETADAS
+
+botonCompletadas.addEventListener("click", function () {
+
+    filtroActual = "completadas";
+    mostrarTareas();
+
+});
+
+
+// BUSCAR TAREAS
+
+buscarTareas.addEventListener("input", function () {
+
+    mostrarTareas();
+
+});
+
+
+// ABRIR FORMULARIO
+
+abrirFormulario.addEventListener("click", function () {
+
+    // Indicar que vamos a crear una tarea nueva
+    tareaEditando = null;
+
+    // Limpiar los campos
+    formularioTarea.reset();
+
+    // Cambiar el texto del botón
+    formularioTarea.querySelector("button[type='submit']").textContent = "Crear";
+
+    // Mostrar el formulario
+    fondoFormulario.classList.remove("oculto");
+
+});
+
+
+// CERRAR FORMULARIO
+
+cancelarFormulario.addEventListener("click", function () {
+
+    // Cerrar el formulario
+    fondoFormulario.classList.add("oculto");
+
+    // Limpiar los campos
+    formularioTarea.reset();
+
+    // Cancelar la edición
+    tareaEditando = null;
+
+    // Dejar el botón preparado para crear
+    formularioTarea.querySelector("button[type='submit']").textContent = "Crear";
+
+});
+
+
+// CREAR O EDITAR TAREA
+
+formularioTarea.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    // Obtener los datos
+    let nombre = document.getElementById("nombreTarea").value;
+    let fecha = document.getElementById("fechaTarea").value;
+    let notas = document.getElementById("notasTarea").value;
+    let prioridad = document.getElementById("prioridadTarea").value;
+
+    // Validar los campos
+    if (nombre.trim() === "" || fecha === "") {
+
+        alert("Por favor, rellena los campos obligatorios.");
+
+    } else {
+
+        // Comprobar si estamos creando o editando una tarea
+        if (tareaEditando === null) {
+
+            // Crear una tarea nueva
+            const tarea = {
+                nombre: nombre.trim(),
+                fecha: fecha,
+                notas: notas,
+                prioridad: prioridad,
+                completada: false
+            };
+
+            // Añadir tarea al array
+            tareas.push(tarea);
+
+        } else {
+
+            // Modificar la tarea existente
+            tareaEditando.nombre = nombre.trim();
+            tareaEditando.fecha = fecha;
+            tareaEditando.notas = notas;
+            tareaEditando.prioridad = prioridad;
+
+            // Terminar la edición
+            tareaEditando = null;
+
         }
 
-        const nuevaTarea = {
-            id: Date.now(), nombre: nombre, fecha: fecha,
-            notas: notas, prioridad: prioridad, completada: false
-        };
+        // Guardar tareas en localStorage
+        localStorage.setItem("tareas", JSON.stringify(tareas));
 
-        tareas.push(nuevaTarea);
-        guardarTareas();
-        formulario.reset();
-        fondo.classList.add("oculto");
+        // Actualizar la lista
         mostrarTareas();
-    });
-}
 
-/* LISTADO, BUSQUEDA Y FILTROS */
-const lista = document.getElementById("listaTareas");
-const buscador = document.getElementById("buscarTareas");
-const filtros = document.querySelectorAll(".filtro");
-let filtroActual = "todas";
+        // Limpiar y cerrar formulario
+        formularioTarea.reset();
+        fondoFormulario.classList.add("oculto");
+
+        // Volver a poner el botón en modo creación
+        formularioTarea.querySelector("button[type='submit']").textContent = "Crear";
+
+    }
+
+});
+
+
+// MOSTRAR LAS TAREAS
 
 function mostrarTareas() {
-    if (!lista) return;
-    lista.innerHTML = "";
-    const busqueda = buscador ? buscador.value.toLowerCase() : "";
 
-    tareas.forEach(function(tarea) {
-        if (filtroActual === "pendientes" && tarea.completada) return;
-        if (filtroActual === "completadas" && !tarea.completada) return;
-        if (!tarea.nombre.toLowerCase().includes(busqueda)) return;
+    // Limpiar la lista
+    listaTareas.innerHTML = "";
 
-        const li = document.createElement("li");
-        li.className = "elemento-tarea";
+    // Obtener el texto del buscador
+    let texto = buscarTareas.value.toLowerCase().trim();
 
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = tarea.completada;
-        checkbox.addEventListener("change", function() {
-            tarea.completada = checkbox.checked;
-            guardarTareas();
-            mostrarTareas();
-        });
+    // Cambiar el botón activo
+    botonTodas.classList.remove("activo");
+    botonPendientes.classList.remove("activo");
+    botonCompletadas.classList.remove("activo");
 
-        const nombre = document.createElement("span");
-        nombre.className = "nombre-tarea";
-        nombre.textContent = tarea.nombre;
-        if (tarea.completada) nombre.classList.add("completada");
+    if (filtroActual === "todas") {
+        botonTodas.classList.add("activo");
+    } else if (filtroActual === "pendientes") {
+        botonPendientes.classList.add("activo");
+    } else {
+        botonCompletadas.classList.add("activo");
+    }
 
-        const prioridad = document.createElement("span");
-        prioridad.className = "prioridad " + (tarea.prioridad || "Media").toLowerCase();
-        prioridad.textContent = tarea.prioridad || "Media";
+    // Recorrer las tareas
+    for (let i = 0; i < tareas.length; i++) {
 
-        const fecha = document.createElement("span");
-        fecha.className = "fecha-tarea";
-        if (tarea.fecha) {
-            const partes = tarea.fecha.split("-");
-            fecha.textContent = partes[2] + "/" + partes[1] + "/" + partes[0];
+        let tarea = tareas[i];
+
+        // Comprobar el filtro y el buscador
+        let mostrar = false;
+
+        if (filtroActual === "todas") {
+            mostrar = true;
+        } else if (filtroActual === "pendientes" && tarea.completada === false) {
+            mostrar = true;
+        } else if (filtroActual === "completadas" && tarea.completada === true) {
+            mostrar = true;
         }
 
-        li.appendChild(checkbox);
-        li.appendChild(nombre);
-        li.appendChild(prioridad);
-        li.appendChild(fecha);
-        lista.appendChild(li);
-    });
+        // Comprobar si el nombre coincide con la búsqueda
+        if (tarea.nombre.toLowerCase().includes(texto) === false) {
+            mostrar = false;
+        }
+
+        // Mostrar solamente las tareas que cumplen las condiciones
+        if (mostrar === true) {
+
+            // Crear elemento de la lista
+            const elementoTarea = document.createElement("li");
+
+            // Crear checkbox
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = tarea.completada;
+
+            // COMPLETAR TAREA
+
+            checkbox.addEventListener("change", function () {
+
+                // Actualizar el estado de la tarea
+                tarea.completada = checkbox.checked;
+
+                // Guardar los cambios
+                localStorage.setItem("tareas", JSON.stringify(tareas));
+
+                // Actualizar la lista
+                mostrarTareas();
+
+            });
+
+            // Crear nombre
+            const elementoNombre = document.createElement("span");
+            elementoNombre.textContent = tarea.nombre;
+            elementoNombre.classList.add("nombre-tarea");
+
+            // Tachar el nombre si está completada
+            if (tarea.completada === true) {
+                elementoNombre.classList.add("completada");
+            }
+
+            // Crear prioridad
+            const elementoPrioridad = document.createElement("span");
+            elementoPrioridad.textContent = tarea.prioridad;
+            elementoPrioridad.classList.add("prioridad");
+
+            // Color según prioridad
+            if (tarea.prioridad === "Alta") {
+                elementoPrioridad.classList.add("alta");
+            } else if (tarea.prioridad === "Media") {
+                elementoPrioridad.classList.add("media");
+            } else {
+                elementoPrioridad.classList.add("baja");
+            }
+
+            // Crear fecha
+            const elementoFecha = document.createElement("span");
+            elementoFecha.textContent = tarea.fecha;
+            elementoFecha.classList.add("fecha-tarea");
+
+            // CREAR BOTON EDITAR
+
+            const botonEditar = document.createElement("button");
+            botonEditar.textContent = "Editar";
+            botonEditar.classList.add("boton-editar");
+            botonEditar.type = "button";
+
+            // EDITAR TAREA
+
+            botonEditar.addEventListener("click", function () {
+
+                // Guardar la tarea que estamos editando
+                tareaEditando = tarea;
+
+                // Cambiar el texto del botón
+                formularioTarea.querySelector("button[type='submit']").textContent = "Guardar cambios";
+
+                // Abrir el formulario
+                fondoFormulario.classList.remove("oculto");
+
+                // Rellenar los campos con los datos de la tarea
+                document.getElementById("nombreTarea").value = tarea.nombre;
+                document.getElementById("fechaTarea").value = tarea.fecha;
+                document.getElementById("notasTarea").value = tarea.notas || "";
+                document.getElementById("prioridadTarea").value = tarea.prioridad;
+
+            });
+
+            // CREAR BOTON ELIMINAR
+
+            const botonEliminar = document.createElement("button");
+            botonEliminar.textContent = "Eliminar";
+            botonEliminar.classList.add("boton-eliminar");
+            botonEliminar.type = "button";
+
+
+            // ELIMINAR TAREA
+
+            botonEliminar.addEventListener("click", function () {
+
+                // Preguntar si queremos eliminar la tarea
+                let confirmar = confirm("¿Seguro que quieres eliminar esta tarea?");
+
+                if (confirmar === true) {
+
+                    // Eliminar la tarea del array
+                    tareas.splice(i, 1);
+
+                    // Guardar los cambios
+                    localStorage.setItem("tareas", JSON.stringify(tareas));
+
+                    // Actualizar la lista
+                    mostrarTareas();
+                }
+
+            });
+
+            // Añadir elementos a la tarea
+            elementoTarea.appendChild(checkbox);
+            elementoTarea.appendChild(elementoNombre);
+            elementoTarea.appendChild(elementoPrioridad);
+            elementoTarea.appendChild(elementoFecha);
+            elementoTarea.appendChild(botonEditar);
+            elementoTarea.appendChild(botonEliminar);
+
+            // Añadir tarea a la lista
+            listaTareas.appendChild(elementoTarea);
+
+        }
+    }
 }
 
-if (lista && buscador) {
-    filtros.forEach(function(boton) {
-        boton.addEventListener("click", function() {
-            filtroActual = boton.dataset.filtro;
-            filtros.forEach(function(b) { b.classList.remove("activo"); });
-            boton.classList.add("activo");
-            mostrarTareas();
-        });
-    });
-    buscador.addEventListener("input", mostrarTareas);
-    mostrarTareas();
-}
+
+// MOSTRAR LAS TAREAS AL CARGAR LA PÁGINA
+
+mostrarTareas();

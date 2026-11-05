@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis gastos - LifeOS</title>
+    <link rel="stylesheet" href="src/style.css">
+    <script src="src/gastos.js" defer></script>
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <!-- MENU LATERAL -->
+        <header class="menu">
+            <h1>LifeOS</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tareas.html">Tareas</a></li>
+                    <li><a href="calendario.html">Calendario</a></li>
+                    <li><a href="gastos.html" class="seleccionado">Gastos</a></li>
+                    <li><a href="eventos.html">Eventos</a></li>
+                </ul>
+                <div class="usuario-menu">
+                    <img src="./src/assets/imagen_05.png" alt="Usuario">
+                </div>
+            </nav>
+        </header>
+
+        <!-- CONTENIDO -->
+        <main>
+
+            <section>
+                <div class="cabecera-tareas">
+                    <h2>Mis gastos</h2>
+
+                    <button type="button" id="abrirFormulario">
+                        + Nuevo gasto
+                    </button>
+                </div>
+
+                <!-- TOTAL GASTADO -->
+                <div class="resumen-gastos">
+                    <h3>Total gastado</h3>
+                    <p><span id="totalGastos">0.00</span> €</p>
+                </div>
+            </section>
+
+            <!-- LISTA DE GASTOS -->
+            <ul id="listaGastos" class="lista-tareas"></ul>
+
+        </main>
+
+    </div>
+
+    <!-- FORMULARIO EMERGENTE -->
+    <div id="fondoFormulario" class="fondo-formulario oculto">
+
+        <div class="ventana">
+
+            <h2 id="tituloFormulario">Nuevo gasto</h2>
+
+            <form id="formularioGasto">
+
+                <!-- NOMBRE -->
+                <label for="nombreGasto">Nombre del gasto</label>
+                <input type="text" id="nombreGasto"
+                       placeholder="Ej: Mercadona" required>
+
+                <!-- CANTIDAD -->
+                <label for="cantidadGasto">Cantidad (€)</label>
+                <input type="number" id="cantidadGasto"
+                       min="0.01" step="0.01"
+                       placeholder="Ej: 25.50" required>
+
+                <!-- FECHA -->
+                <label for="fechaGasto">Fecha</label>
+                <input type="date" id="fechaGasto" required>
+
+                <!-- BOTONES -->
+                <div class="botones-formulario">
+
+                    <button type="button" id="cancelarFormulario">
+                        Cancelar
+                    </button>
+
+                <button type="submit" id="guardarGasto">
+                    Crear
+                </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
