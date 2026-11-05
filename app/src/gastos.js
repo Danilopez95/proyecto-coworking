@@ -30,22 +30,22 @@ const formularioGasto = document.getElementById("formularioGasto");
 const fondoFormulario = document.getElementById("fondoFormulario");
 
 // ABRIR FORMULARIO
-document.getElementById("abrirFormulario").addEventListener("click", function() {
+document.getElementById("abrirFormulario").addEventListener("click", function () {
     document.getElementById("tituloFormulario").textContent = "Nuevo gasto";
     document.getElementById("guardarGasto").textContent = "Crear";
     idGastoEditar = null;
     fondoFormulario.classList.remove("oculto");
-    
+
 });
 
 // CERRAR FORMULARIO
-document.getElementById("cancelarFormulario").addEventListener("click", function() {
+document.getElementById("cancelarFormulario").addEventListener("click", function () {
     fondoFormulario.classList.add("oculto");
     formularioGasto.reset();
 });
 
 // CREAR O EDITAR GASTO
-formularioGasto.addEventListener("submit", function(evento) {
+formularioGasto.addEventListener("submit", function (evento) {
     evento.preventDefault();
 
     const nombre = document.getElementById("nombreGasto").value.trim();
@@ -73,7 +73,7 @@ formularioGasto.addEventListener("submit", function(evento) {
     } else {
 
         // EDITAR GASTO
-        const gasto = gestorGastos.gastos.find(function(g) {
+        const gasto = gestorGastos.gastos.find(function (g) {
             return g.id === idGastoEditar;
         });
 
@@ -102,7 +102,7 @@ function mostrarGastos() {
 
     let total = 0;
 
-    gestorGastos.gastos.forEach(function(gasto) {
+    gestorGastos.gastos.forEach(function (gasto) {
 
         const li = document.createElement("li");
         li.classList.add("tarjeta-gasto");
@@ -131,7 +131,7 @@ function mostrarGastos() {
         botonEditar.textContent = "Editar";
         botonEditar.classList.add("boton-editar");
 
-        botonEditar.addEventListener("click", function() {
+        botonEditar.addEventListener("click", function () {
             editarGasto(gasto.id);
         });
 
@@ -142,7 +142,7 @@ function mostrarGastos() {
         botonEliminar.textContent = "Eliminar";
         botonEliminar.classList.add("boton-eliminar");
 
-        botonEliminar.addEventListener("click", function() {
+        botonEliminar.addEventListener("click", function () {
             eliminarGasto(gasto.id);
         });
 
@@ -154,45 +154,45 @@ function mostrarGastos() {
     });
 
     totalGastos.textContent = total.toFixed(2);
-    
+
 }
 
-    function editarGasto(id) {
+function editarGasto(id) {
 
-        const gasto = gestorGastos.gastos.find(function(g) {
-            return g.id === id;
+    const gasto = gestorGastos.gastos.find(function (g) {
+        return g.id === id;
+    });
+
+    if (gasto) {
+        idGastoEditar = id;
+
+        document.getElementById("tituloFormulario").textContent = "Editar gasto";
+        document.getElementById("guardarGasto").textContent = "Guardar cambios";
+
+        document.getElementById("nombreGasto").value = gasto.nombre;
+        document.getElementById("cantidadGasto").value = gasto.cantidad;
+        document.getElementById("fechaGasto").value = gasto.fecha;
+
+        fondoFormulario.classList.remove("oculto");
+    }
+}
+
+// ELIMINAR GASTO
+function eliminarGasto(id) {
+
+    const confirmar = confirm("¿Seguro que quieres eliminar este gasto?");
+
+    if (confirmar) {
+
+        gestorGastos.gastos = gestorGastos.gastos.filter(function (gasto) {
+            return gasto.id !== id;
         });
 
-        if (gasto) {
-            idGastoEditar = id;
+        gestorGastos.guardarGastos();
 
-            document.getElementById("tituloFormulario").textContent = "Editar gasto";
-            document.getElementById("guardarGasto").textContent = "Guardar cambios";
-
-            document.getElementById("nombreGasto").value = gasto.nombre;
-            document.getElementById("cantidadGasto").value = gasto.cantidad;
-            document.getElementById("fechaGasto").value = gasto.fecha;
-
-            fondoFormulario.classList.remove("oculto");
-        }
+        mostrarGastos();
     }
-
-    // ELIMINAR GASTO
-    function eliminarGasto(id) {
-
-        const confirmar = confirm("¿Seguro que quieres eliminar este gasto?");
-
-        if (confirmar) {
-
-            gestorGastos.gastos = gestorGastos.gastos.filter(function(gasto) {
-                return gasto.id !== id;
-            });
-
-            gestorGastos.guardarGastos();
-
-            mostrarGastos();
-        }
-    }
+}
 
 // MOSTRAR GASTOS AL CARGAR
 mostrarGastos();

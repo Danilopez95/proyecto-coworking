@@ -1,6 +1,4 @@
 
- //---------------------------------------------- FORMULARIO FLOTANTE ---------------------------------------------//
-
 // OBTENER ELEMENTOS DEL HTML
 
 const abrirFormulario = document.getElementById("abrirFormulario");
@@ -24,7 +22,7 @@ let tareaEditando = null;
 
 // BOTON TODAS
 
-botonTodas.addEventListener("click", function() {
+botonTodas.addEventListener("click", function () {
 
     filtroActual = "todas";
     mostrarTareas();
@@ -34,7 +32,7 @@ botonTodas.addEventListener("click", function() {
 
 // BOTON PENDIENTES
 
-botonPendientes.addEventListener("click", function() {
+botonPendientes.addEventListener("click", function () {
 
     filtroActual = "pendientes";
     mostrarTareas();
@@ -44,7 +42,7 @@ botonPendientes.addEventListener("click", function() {
 
 // BOTON COMPLETADAS
 
-botonCompletadas.addEventListener("click", function() {
+botonCompletadas.addEventListener("click", function () {
 
     filtroActual = "completadas";
     mostrarTareas();
@@ -54,7 +52,7 @@ botonCompletadas.addEventListener("click", function() {
 
 // BUSCAR TAREAS
 
-buscarTareas.addEventListener("input", function() {
+buscarTareas.addEventListener("input", function () {
 
     mostrarTareas();
 
@@ -63,7 +61,7 @@ buscarTareas.addEventListener("input", function() {
 
 // ABRIR FORMULARIO
 
-abrirFormulario.addEventListener("click", function() {
+abrirFormulario.addEventListener("click", function () {
 
     // Indicar que vamos a crear una tarea nueva
     tareaEditando = null;
@@ -82,7 +80,7 @@ abrirFormulario.addEventListener("click", function() {
 
 // CERRAR FORMULARIO
 
-cancelarFormulario.addEventListener("click", function() {
+cancelarFormulario.addEventListener("click", function () {
 
     // Cerrar el formulario
     fondoFormulario.classList.add("oculto");
@@ -101,7 +99,7 @@ cancelarFormulario.addEventListener("click", function() {
 
 // CREAR O EDITAR TAREA
 
-formularioTarea.addEventListener("submit", function(event) {
+formularioTarea.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
@@ -221,7 +219,7 @@ function mostrarTareas() {
 
             // COMPLETAR TAREA
 
-            checkbox.addEventListener("change", function() {
+            checkbox.addEventListener("change", function () {
 
                 // Actualizar el estado de la tarea
                 tarea.completada = checkbox.checked;
@@ -272,7 +270,7 @@ function mostrarTareas() {
 
             // EDITAR TAREA
 
-            botonEditar.addEventListener("click", function() {
+            botonEditar.addEventListener("click", function () {
 
                 // Guardar la tarea que estamos editando
                 tareaEditando = tarea;
@@ -291,17 +289,17 @@ function mostrarTareas() {
 
             });
 
-                        // CREAR BOTON ELIMINAR
+            // CREAR BOTON ELIMINAR
 
             const botonEliminar = document.createElement("button");
             botonEliminar.textContent = "Eliminar";
             botonEliminar.classList.add("boton-eliminar");
             botonEliminar.type = "button";
 
-            
+
             // ELIMINAR TAREA
 
-            botonEliminar.addEventListener("click", function() {
+            botonEliminar.addEventListener("click", function () {
 
                 // Preguntar si queremos eliminar la tarea
                 let confirmar = confirm("¿Seguro que quieres eliminar esta tarea?");

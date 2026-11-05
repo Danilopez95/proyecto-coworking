@@ -14,11 +14,11 @@ const fechaHoy = hoy.getFullYear() + "-" +
 function mostrarResumen() {
 
     // TAREAS PENDIENTES Y COMPLETADAS
-    const pendientes = tareas.filter(function(tarea) {
+    const pendientes = tareas.filter(function (tarea) {
         return !tarea.completada;
     });
 
-    const completadas = tareas.filter(function(tarea) {
+    const completadas = tareas.filter(function (tarea) {
         return tarea.completada;
     });
 
@@ -26,7 +26,7 @@ function mostrarResumen() {
     document.getElementById("tareasCompletadas").textContent = completadas.length;
 
     // PROXIMOS EVENTOS
-    const eventosFuturos = eventos.filter(function(evento) {
+    const eventosFuturos = eventos.filter(function (evento) {
         return evento.fecha >= fechaHoy;
     });
 
@@ -35,7 +35,7 @@ function mostrarResumen() {
     // GASTOS TOTALES
     let totalGastos = 0;
 
-    gastos.forEach(function(gasto) {
+    gastos.forEach(function (gasto) {
         totalGastos += Number(gasto.cantidad ?? gasto.importe ?? gasto.monto ?? 0);
     });
 
@@ -65,11 +65,11 @@ function mostrarProximasTareas() {
     const lista = document.getElementById("listaProximasTareas");
     lista.innerHTML = "";
 
-    const proximas = tareas.filter(function(tarea) {
+    const proximas = tareas.filter(function (tarea) {
         return !tarea.completada && tarea.fecha >= fechaHoy;
     });
 
-    proximas.sort(function(a, b) {
+    proximas.sort(function (a, b) {
         return a.fecha.localeCompare(b.fecha);
     });
 
@@ -81,7 +81,7 @@ function mostrarProximasTareas() {
         lista.appendChild(mensaje);
     }
 
-    primerasTareas.forEach(function(tarea) {
+    primerasTareas.forEach(function (tarea) {
 
         const elemento = document.createElement("li");
 
@@ -104,11 +104,11 @@ function mostrarProximosEventos() {
     const lista = document.getElementById("listaProximosEventos");
     lista.innerHTML = "";
 
-    const proximos = eventos.filter(function(evento) {
+    const proximos = eventos.filter(function (evento) {
         return evento.fecha >= fechaHoy;
     });
 
-    proximos.sort(function(a, b) {
+    proximos.sort(function (a, b) {
         return a.fecha.localeCompare(b.fecha);
     });
 
@@ -120,7 +120,7 @@ function mostrarProximosEventos() {
         lista.appendChild(mensaje);
     }
 
-    primerosEventos.forEach(function(evento) {
+    primerosEventos.forEach(function (evento) {
 
         const elemento = document.createElement("li");
 

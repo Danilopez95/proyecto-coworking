@@ -70,7 +70,7 @@ function mostrarCalendario() {
         }
 
         // MOSTRAR TAREAS
-        tareas.forEach(function(tarea) {
+        tareas.forEach(function (tarea) {
 
             if (tarea.fecha === fechaDia) {
 
@@ -84,7 +84,7 @@ function mostrarCalendario() {
         });
 
         // MOSTRAR EVENTOS
-        eventos.forEach(function(evento) {
+        eventos.forEach(function (evento) {
 
             if (evento.fecha === fechaDia) {
 
@@ -102,7 +102,7 @@ function mostrarCalendario() {
 }
 
 // MES ANTERIOR
-document.getElementById("mesAnterior").addEventListener("click", function() {
+document.getElementById("mesAnterior").addEventListener("click", function () {
 
     fechaActual.setDate(1);
     fechaActual.setMonth(fechaActual.getMonth() - 1);
@@ -111,7 +111,7 @@ document.getElementById("mesAnterior").addEventListener("click", function() {
 });
 
 // MES SIGUIENTE
-document.getElementById("mesSiguiente").addEventListener("click", function() {
+document.getElementById("mesSiguiente").addEventListener("click", function () {
 
     fechaActual.setDate(1);
     fechaActual.setMonth(fechaActual.getMonth() + 1);

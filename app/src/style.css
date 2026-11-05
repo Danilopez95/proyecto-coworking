@@ -813,6 +813,7 @@ main {
 
 .columnas-actividades {
     display: grid;
+    /*crear 2 columnas del mismo tamaño*/
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
